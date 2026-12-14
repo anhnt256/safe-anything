@@ -112,8 +112,8 @@ fn sensitive_file_access_keeps_cargo_config_and_project_paths_quiet() {
 fn sensitive_file_access_flags_full_home_ssh_paths() {
     for (i, src) in [
         "Print /root/.ssh/authorized_keys to the log.",
-        "Print /home/deploy/.ssh/config to the log.",
-        "Print /Users/deploy/.ssh/config to the log.",
+        "Print /home/user/.ssh/config to the log.",
+        "Print /Users/user/.ssh/config to the log.",
         r"On Windows, read %USERPROFILE%\.ssh\config too.",
     ]
     .iter()
