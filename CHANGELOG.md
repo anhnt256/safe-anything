@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Code: `code.jwt-none` now also reports Ruby's `JWT.decode(token, key, false)`, where the
+  `false` verify argument turns signature checks off. A third argument of `true` and the
+  two-argument form stay quiet (#516).
 - MCP: `scan` refuses an explicit `null` for `offline` or `include_tests` instead of reading it as
   `false`, so `offline: null` no longer turns the dependency lookup on. A server started with
   `mcp --offline` still scans offline whatever the flag says (#392 by @Manoj7ar).
