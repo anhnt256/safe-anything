@@ -113,6 +113,3 @@ global.eval(req.body.expr);
 el.insertAdjacentHTML("beforeend", userInput);
 el.insertAdjacentHTML("beforeend", DOMPurify.sanitize(userInput));
 el.insertAdjacentHTML("beforeend", "<b>static</b>");
-
-
-
