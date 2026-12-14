@@ -4,7 +4,7 @@
 
 - Code: `code.xss-reflected` now also reports a Flask view that returns request input
   directly, in an f-string or joined to a literal with `+`. A value passed through
-  `escape(...)` first stays quiet (#511).
+  `escape(...)` first stays quiet (#511 by @anhnt256).
 - Code: `code.weak-cipher` now also reports PyCryptodome `DES3.new(...)`, `ARC2.new(...)` and
   `Blowfish.new(...)`, and `algorithms.TripleDES(...)`, `algorithms.ARC4(...)` and
   `algorithms.Blowfish(...)` from `cryptography`. `AES.new(...)` and `algorithms.AES(...)` with
