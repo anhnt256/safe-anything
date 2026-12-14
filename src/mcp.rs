@@ -232,10 +232,9 @@ mod tests {
             (json!({"protocolVersion": 7}), "2025-06-18"),
             (json!({}), "2025-06-18"),
         ] {
-            let r = reply(
-                json!({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": params}),
-            )
-            .unwrap();
+            let r =
+                reply(json!({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": params}))
+                    .unwrap();
             assert_eq!(r["result"]["protocolVersion"], expected, "{r}");
         }
         let r = reply(json!({"jsonrpc": "2.0", "id": 1, "method": "initialize"})).unwrap();
