@@ -446,7 +446,7 @@ pub static RULES: &[Rule] = &[
         "code.eval",
         High,
         rb,
-        r"(?:^|[^\w.$\n])eval[ \t]+[^\s({#]|\b(?:instance|class|module)_eval\s*\(\s*[^)\s]",
+        r"(?:(?m:^)|[^\w.$\n])eval[ \t]+[^\s({#]|\b(?:instance|class|module)_eval\s*\(\s*[^)\s]",
         None,
         "Code is evaluated from a string at run time; if any part comes from input, an attacker can run code.",
         "Remove eval. Parse data with JSON.parse / json.loads, or map allowed inputs to functions."
