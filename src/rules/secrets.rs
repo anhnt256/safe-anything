@@ -1437,8 +1437,6 @@ mod tests {
                 "a",
             ),
             (
-            ),
-            (
                 "secret.pypi-token",
                 [
                     "py",
