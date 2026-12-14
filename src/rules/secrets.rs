@@ -1419,18 +1419,18 @@ mod tests {
                 "_",
             ),
             (
-            "secret.gitlab-token",
-            [
-                "gl",
-                "pat-",
-                &concat!("Q7mZ2xK9", "pL4vR8tN3wB6").repeat(2)[..20],
-            ]
-            .concat(),
-            ["gl", "pat-", "short"].concat(),
-            // A GitLab token body has no fixed length, so it has no too-long form to reject.
-            "",
-        ),
-        (
+                "secret.gitlab-token",
+                [
+                    "gl",
+                    "pat-",
+                    &concat!("Q7mZ2xK9", "pL4vR8tN3wB6").repeat(2)[..20],
+                ]
+                .concat(),
+                ["gl", "pat-", "short"].concat(),
+                // A GitLab token body has no fixed length, so it has no too-long form to reject.
+                "",
+            ),
+            (
                 "secret.openai-key",
                 [
                     "sk",
