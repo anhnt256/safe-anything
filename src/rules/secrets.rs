@@ -445,7 +445,7 @@ pub static RULES: &[Rule] = &[
     secret!(
         "secret.shopify-token",
         Critical,
-        r"\bshp(?:at|ca|pa|ss)_[a-fA-F0-9]{32}\b",
+        r"(?:\\[nrt]|\b)(shp(?:at|ca|pa|ss)_[a-fA-F0-9]{32})\b",
         "A Shopify access token is written in the file."
     ),
     secret!(
@@ -1417,6 +1417,12 @@ mod tests {
                 .concat(),
                 ["gh", "p_", "short123"].concat(),
                 "_",
+            ),
+            (
+                "secret.shopify-token",
+                ["sh", "pat_", &"a3f91c07d5e284b6".repeat(2)].concat(),
+                ["sh", "pat_", "123"].concat(),
+                "a",
             ),
             (
                 "secret.openai-key",
