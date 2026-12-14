@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Code: `code.eval` in Ruby now also reports `eval` without parentheses (`eval params[:expr]`)
+  and the string forms of `instance_eval`, `class_eval` and `module_eval`. The block forms
+  (`instance_eval { ... }`, `class_eval do`) stay quiet (#518).
 - MCP: `scan` refuses an explicit `null` for `offline` or `include_tests` instead of reading it as
   `false`, so `offline: null` no longer turns the dependency lookup on. A server started with
   `mcp --offline` still scans offline whatever the flag says (#392 by @Manoj7ar).
