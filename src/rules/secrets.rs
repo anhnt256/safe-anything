@@ -296,7 +296,8 @@ pub fn plausible(id: &str, value: Option<&str>, after: &str) -> bool {
         | "secret.sendgrid-key"
         | "secret.vault-token"
         | "secret.heroku-key"
-        | "secret.flyio-token" => {
+        | "secret.flyio-token"
+            | "secret.telegram-bot-token" => {
             !after.starts_with(|c: char| c.is_ascii_alphanumeric() || "_-".contains(c))
         }
         "secret.github-token" => {
@@ -553,7 +554,7 @@ pub static RULES: &[Rule] = &[
     secret!(
         "secret.telegram-bot-token",
         High,
-        r"\b([0-9]{8,10}:[A-Za-z0-9_\-]{35})(?:[^A-Za-z0-9_\-]|\z)",
+        r"(?:\\[nrt]|\b)([0-9]{8,10}:[A-Za-z0-9_\-]{35})",
         "A Telegram bot token is written in the file."
     ),
     secret!(
@@ -1417,6 +1418,16 @@ mod tests {
                 .concat(),
                 ["gh", "p_", "short123"].concat(),
                 "_",
+            ),
+            (
+                "secret.telegram-bot-token",
+                [
+                    "1234567890:",
+                    &concat!("Q7mZ2xK9", "pL4vR8tN3wB6yH1cF5jD0sG").repeat(2)[..35],
+                ]
+                .concat(),
+                ["1234567890:", "short"].concat(),
+                "a",
             ),
             (
                 "secret.openai-key",
