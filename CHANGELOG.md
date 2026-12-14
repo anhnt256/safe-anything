@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- MCP: `initialize` answers with a protocol version the server supports (`2025-06-18`,
+  `2025-03-26` or `2024-11-05`) instead of echoing back whatever the client sent; an unknown
+  or missing version gets `2025-06-18` (#492).
 - MCP: `scan` refuses an explicit `null` for `offline` or `include_tests` instead of reading it as
   `false`, so `offline: null` no longer turns the dependency lookup on. A server started with
   `mcp --offline` still scans offline whatever the flag says (#392 by @Manoj7ar).
