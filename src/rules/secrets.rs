@@ -469,7 +469,7 @@ pub static RULES: &[Rule] = &[
     secret!(
         "secret.pypi-token",
         Critical,
-        r"\bpypi-AgEIcHlwaS5vcmc[A-Za-z0-9_\-]{50,}",
+        r"(?:\\[nrt]|\b)(pypi-AgEIcHlwaS5vcmc[A-Za-z0-9_\-]{50,})",
         "A PyPI upload token is written in the file."
     ),
     secret!(
@@ -1417,6 +1417,20 @@ mod tests {
                 .concat(),
                 ["gh", "p_", "short123"].concat(),
                 "_",
+            ),
+            (
+                "secret.pypi-token",
+                [
+                    "py",
+                    "pi-",
+                    "AgEIcHlw",
+                    "aS5vcmc",
+                    &concat!("Q7mZ2xK9", "pL4vR8tN3wB6yH1cF5jD0sG").repeat(2)[..50],
+                ]
+                .concat(),
+                ["py", "pi-", "simple"].concat(),
+                // A PyPI token body has no fixed length, so it has no too-long form to reject.
+                "",
             ),
             (
                 "secret.openai-key",
