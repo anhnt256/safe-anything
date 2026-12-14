@@ -6,6 +6,14 @@
     `asyncio.create_subprocess_shell(...)` with a dynamic command, like `os.system(...)`;
     `create_subprocess_exec(...)` and fixed strings stay quiet (#520).
   - MCP: `scan` refuses an explicit `null` for `offline` or `include_tests` instead of reading it as 
+- Skill: step 5 now says to silence a false positive with `safe-anything:ignore` plus the
+  rule id of that finding, so other findings on the same line still show (#496 by @anhnt256).
+- Code: `code.insecure-cookie` now also reports Go `http.Cookie` literals with
+  `Secure: false` or `HttpOnly: false`, and `.Secure = false` / `.HttpOnly = false`
+  assignments. `Secure: true, HttpOnly: true` stays quiet (#515 by @anhnt256).
+- Code: `code.debug-enabled` now also reports `FastAPI(debug=True)` and `Starlette(debug=True)`
+  constructor calls (`debug=False` and calls without `debug` stay quiet) (#517 by @Jackzigen).
+- MCP: `scan` refuses an explicit `null` for `offline` or `include_tests` instead of reading it as
   `false`, so `offline: null` no longer turns the dependency lookup on. A server started with
   `mcp --offline` still scans offline whatever the flag says (#392 by @Manoj7ar).
 - Config: `config.docker-root-user` now also reports `USER root` / `USER 0` lines with a trailing
