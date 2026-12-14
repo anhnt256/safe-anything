@@ -4,7 +4,7 @@
 
 - Code: `code.unsafe-deserialization` in PHP now also reports a request superglobal wrapped in
   decoder calls inside `unserialize(...)`, such as `unserialize(base64_decode($_COOKIE[...]))`
-  and nested `gzuncompress(base64_decode(...))`. `json_decode(...)` stays quiet (#519).
+  and nested `gzuncompress(base64_decode(...))`. `json_decode(...)` stays quiet (#519 by @anhnt256).
 - Code: `code.xss-inner-html` now also reports `insertAdjacentHTML(position, html)` when the
   HTML argument is a variable or interpolated template, like the same value assigned to
   `innerHTML`. A plain static string and a `DOMPurify.sanitize(...)` value stay quiet, as does
