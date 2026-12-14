@@ -168,5 +168,5 @@ azurite_conn = "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;{{fak
 azure_short = "AccountKey=shortkey=="
 google_escaped = "line\\n{{fake:google}}"
 google_oauth_escaped = "line\\n{{fake:google-oauth}}"
-google_oauth_escaped_lookalike = "line\nGOCSPX-short"
+google_oauth_escaped_lookalike = "line\\nGOCSPX-short"
 shopify_escaped = "line\\n{{fake:shopify-token}}"
