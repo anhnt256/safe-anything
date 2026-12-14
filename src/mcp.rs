@@ -5,6 +5,8 @@ use serde_json::{Value, json};
 
 use crate::{Options, Severity};
 
+const PROTOCOL_VERSIONS: [&str; 3] = ["2025-06-18", "2025-03-26", "2024-11-05"];
+
 fn failure(id: Value, code: i32, message: &str) -> Value {
     json!({"jsonrpc": "2.0", "id": id, "error": {"code": code, "message": message}})
 }
@@ -42,10 +44,10 @@ fn handle(msg: &Value, offline: bool) -> Option<Value> {
     let id = id?;
     let reply = match method {
         "initialize" => Ok(json!({
-            "protocolVersion": match msg["params"]["protocolVersion"].as_str() {
-                Some(version @ ("2025-06-18" | "2025-03-26" | "2024-11-05")) => version,
-                _ => "2025-06-18",
-            },
+            "protocolVersion": msg["params"]["protocolVersion"]
+                .as_str()
+                .filter(|v| PROTOCOL_VERSIONS.contains(v))
+                .unwrap_or(PROTOCOL_VERSIONS[0]),
             "capabilities": { "tools": {} },
             "serverInfo": { "name": "safe-anything", "version": env!("CARGO_PKG_VERSION") },
             "instructions": "Use `scan` to check a folder for vulnerabilities, leaked secrets, risky mobile and cloud config, vulnerable dependencies and unsafe AI agent setups. Each finding has a file, a line, why it matters and how to fix it.",
