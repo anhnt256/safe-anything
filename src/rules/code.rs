@@ -507,7 +507,7 @@ pub static RULES: &[Rule] = &[
         "code.command-injection",
         High,
         py,
-        r#"\bshell\s*=\s*True|\b(?:os\.(?:system|popen)|subprocess\.(?:getoutput|getstatusoutput))\s*\(\s*(?:f["']|[A-Za-z_]|["'][^"']*["']\s*[+%]|(?:"""(?:[^"]|"[^"]|""[^"])*"""|'''(?:[^']|'[^']|''[^'])*''')\s*[+%])"#,
+        r#"\bshell\s*=\s*True|\b(?:os\.(?:system|popen)|subprocess\.(?:getoutput|getstatusoutput)|asyncio\.create_subprocess_shell)\s*\(\s*(?:f["']|[A-Za-z_]|["'][^"']*["']\s*[+%]|(?:"""(?:[^"]|"[^"]|""[^"])*"""|'''(?:[^']|'[^']|''[^'])*''')\s*[+%])"#,
         Some(r#"^\w+\.\w+\s*\(\s*(?i:rb|br|r|b|u)(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')\s*\)"#),
         CMD_MSG,
         CMD_FIX
@@ -574,7 +574,7 @@ pub static RULES: &[Rule] = &[
         "code.command-injection",
         High,
         rb,
-        r#"\b(?:system|exec|spawn)\s*\(?\s*"[^"]*#\{|`[^`]*#\{|%x\([^)]*#\{"#,
+        r#"\b(?:system|exec|spawn|IO\.popen|Open3\.(?:capture2e|capture2|capture3|popen2|popen3|pipeline))\s*\(?\s*"[^"]*#\{|`[^`]*#\{|%x\([^)]*#\{"#,
         None,
         CMD_MSG,
         CMD_FIX
@@ -1097,6 +1097,17 @@ pub static RULES: &[Rule] = &[
         "A cookie is set without HttpOnly or Secure, so scripts or plain HTTP can read it.",
         "Call setSecure(true), setHttpOnly(true) and setSameSite before adding the cookie to the response."
     ),
+    // Go: an `http.Cookie` literal with `Secure: false` / `HttpOnly: false`, or the same
+    // fields assigned after the cookie is made.
+    rule!(
+        "code.insecure-cookie",
+        Low,
+        go,
+        r"\bhttp\.Cookie\s*\{[^}\n]*\b(?:Secure|HttpOnly)\s*:\s*false\b|\.\s*(?:Secure|HttpOnly)\s*=\s*false\b",
+        None,
+        "A cookie is set without HttpOnly or Secure, so scripts or plain HTTP can read it.",
+        "Set Secure: true and HttpOnly: true (and SameSite) on session cookies."
+    ),
     rule!(
         "code.jwt-none",
         High,
@@ -1209,6 +1220,18 @@ pub static RULES: &[Rule] = &[
         Medium,
         py,
         r#"(?m)^\s*app\.(?:debug\s*=\s*True\b|config\[["']DEBUG["']\]\s*=\s*True\b|config\.update\([^)]*\bDEBUG\s*=\s*True\b)"#,
+        None,
+        "The app runs in debug mode; the debugger can run code and leaks internals.",
+        "Turn debug off outside local development (read it from the environment)."
+    ),
+    // FastAPI and Starlette take the same switch in the constructor: `debug=True` sends the
+    // full traceback to the client on any error. A False value or a call without `debug`
+    // stays quiet.
+    rule!(
+        "code.debug-enabled",
+        Medium,
+        py,
+        r#"\b(?:FastAPI|Starlette)\s*\([^)]*\bdebug\s*=\s*True\b"#,
         None,
         "The app runs in debug mode; the debugger can run code and leaks internals.",
         "Turn debug off outside local development (read it from the environment)."
