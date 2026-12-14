@@ -4,7 +4,7 @@
 
 - Agent: `agent.sensitive-file-access` now also reports `.ssh` under a home folder written
   out in full (`/root/.ssh`, `/home/<name>/.ssh`, `/Users/<name>/.ssh`,
-  `%USERPROFILE%\.ssh`). A project path such as `tests/fixtures/.ssh/config` stays
+  `%USERPROFILE%\\.ssh`). A project path such as `tests/fixtures/.ssh/config` stays
   quiet (#509).
 - MCP: `scan` refuses an explicit `null` for `offline` or `include_tests` instead of reading it as
   `false`, so `offline: null` no longer turns the dependency lookup on. A server started with
