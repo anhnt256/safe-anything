@@ -297,7 +297,7 @@ pub fn plausible(id: &str, value: Option<&str>, after: &str) -> bool {
         | "secret.vault-token"
         | "secret.heroku-key"
         | "secret.flyio-token"
-            | "secret.telegram-bot-token" => {
+        | "secret.telegram-bot-token" => {
             !after.starts_with(|c: char| c.is_ascii_alphanumeric() || "_-".contains(c))
         }
         "secret.github-token" => {
@@ -1455,6 +1455,7 @@ mod tests {
                 "secret.databricks-token",
                 ["da", "pi", &"a3f91c07d5e284b6".repeat(2)].concat(),
                 ["da", "pi", "123"].concat(),
+                "a",
             ),
             (
                 "secret.telegram-bot-token",
